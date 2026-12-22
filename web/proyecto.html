@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El proyecto RUMB0</title>
+<meta name="description" content="Página de presentación de RUMB0, un temporizador de concentración en forma de vuelo. Tiene un banner con la Tierra dibujada con puntos, que se puede girar, y un avión que va de ciudad en ciudad. Debajo cuenta la motivación, las herramientas usadas y quién lo ha hecho. Grises grafito con un acento ámbar. Sirve como acerca de, landing o portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="proyecto.css">
+</head>
+<body>
+<svg hidden><symbol id="logo" viewBox="136 -1628 11151 1720"><g stroke="currentColor" stroke-width="120" stroke-linejoin="miter"><path d="M196 -1536H1224Q1449 -1536 1586 -1516Q1724 -1496 1795 -1447Q1866 -1398 1891 -1313Q1916 -1228 1916 -1098V-1058Q1916 -938 1888 -852Q1859 -765 1778 -712Q1697 -658 1538 -636L1872 0H1680L1353 -622Q1333 -621 1312 -621Q1290 -621 1267 -621H388V0H196ZM388 -787H1237Q1408 -787 1506 -798Q1605 -810 1652 -839Q1698 -868 1711 -921Q1724 -974 1724 -1058V-1098Q1724 -1193 1706 -1248Q1688 -1303 1634 -1329Q1580 -1355 1473 -1362Q1366 -1370 1187 -1370H388ZM3036 32Q2811 32 2666 2Q2521 -29 2440 -111Q2358 -193 2326 -347Q2293 -501 2293 -748V-1536H2485V-748Q2485 -578 2497 -466Q2509 -354 2542 -287Q2575 -220 2636 -187Q2698 -154 2796 -144Q2894 -134 3036 -134H3398Q3541 -134 3638 -144Q3736 -154 3798 -187Q3859 -220 3892 -287Q3925 -354 3937 -466Q3949 -578 3949 -748V-1536H4141V-748Q4141 -501 4108 -347Q4076 -193 3994 -111Q3913 -29 3768 2Q3623 32 3398 32ZM4543 0V-1536H4829L5758 -283L6673 -1536H6959V0H6767V-1362L5850 -101H5676L4735 -1362V0ZM7417 0V-1536H8641Q8815 -1536 8926 -1504Q9038 -1471 9092 -1388Q9145 -1306 9145 -1155Q9145 -1019 9082 -930Q9019 -841 8889 -832Q9059 -815 9134 -710Q9209 -606 9209 -448Q9209 -311 9178 -223Q9146 -135 9072 -86Q8998 -38 8872 -19Q8745 0 8556 0ZM7609 -896H8504Q8659 -896 8758 -907Q8857 -918 8905 -972Q8953 -1026 8953 -1155Q8953 -1256 8924 -1303Q8896 -1350 8828 -1363Q8760 -1376 8641 -1376H7609ZM7609 -160H8556Q8693 -160 8782 -167Q8872 -174 8924 -201Q8975 -228 8996 -286Q9017 -345 9017 -448Q9017 -554 8978 -613Q8938 -672 8868 -698Q8797 -724 8704 -730Q8611 -736 8504 -736H7609ZM11035 -788Q11035 -964 11023 -1078Q11011 -1192 10978 -1258Q10946 -1324 10884 -1354Q10823 -1385 10725 -1394Q10627 -1402 10484 -1402H10278Q10135 -1402 10037 -1394Q9939 -1385 9878 -1354Q9816 -1324 9784 -1258Q9751 -1192 9739 -1078Q9727 -964 9727 -788V-748Q9727 -578 9739 -466Q9751 -354 9784 -287Q9816 -220 9878 -187Q9939 -154 10037 -144Q10135 -134 10278 -134H10484Q10627 -134 10725 -144Q10823 -154 10884 -187Q10946 -220 10978 -287Q11011 -354 11023 -466Q11035 -578 11035 -748ZM9535 -748V-788Q9535 -992 9555 -1130Q9575 -1269 9624 -1356Q9673 -1443 9758 -1489Q9842 -1535 9970 -1552Q10098 -1568 10278 -1568H10484Q10664 -1568 10792 -1552Q10920 -1535 11004 -1489Q11089 -1443 11138 -1356Q11187 -1269 11207 -1130Q11227 -992 11227 -788V-748Q11227 -501 11194 -347Q11162 -193 11080 -111Q10999 -29 10854 2Q10709 32 10484 32H10278Q10053 32 9908 2Q9763 -29 9682 -111Q9600 -193 9568 -347Q9535 -501 9535 -748Z"/><path d="M9673 -183L9801 -57L11089 -1353L10961 -1479Z"/></g></symbol></svg>
+<header id="banner">
+  <canvas id="tierra" aria-hidden="true"></canvas>
+  <span class="ciudad" id="desde" aria-hidden="true"></span><span class="ciudad" id="hasta" aria-hidden="true"></span>
+  <nav aria-label="Principal" data-t-label="principal">
+    <a class="marca" href="index.html" title="Abrir la aplicación" data-t-title="abrir"><svg class="logo" viewBox="0 0 11151 1720" role="img" aria-label="Rumbo"><use href="#logo"/></svg></a>
+    <a class="txt" href="#motivacion" data-t="motivacion">Motivación</a>
+    <a class="txt" href="#herramientas" data-t="herramientas">Herramientas</a>
+  </nav>
+  <div class="lema">
+    <h1 data-t="h1">Una concentración accesible para todos</h1>
+    <p data-t="lema">Elige una ciudad, pon los minutos que necesites y despega. Cuando el avión aterrice, habrás terminado.</p>
+    <a class="pri" href="index.html" data-t="abrir">Abrir la aplicación</a>
+  </div>
+</header>
+
+<main>
+  <section id="motivacion">
+    <h2 data-t="motivacion">Motivación</h2>
+    <div>
+      <p class="grande"><svg class="logo" viewBox="0 0 11151 1720" role="img" aria-label="Rumbo"><use href="#logo"/></svg> <span data-t="m1">parte de la idea de una app de la App Store. La hemos trasladado a código abierto, con un toque especial y haciendo caso a la comunidad.</span></p>
+      <p data-t="m2">Queríamos que cualquiera pudiera usarla. Se abre en el navegador, es gratis y no pide registrarse. Tus vuelos se guardan en tu propio dispositivo.</p>
+      <p data-t="m3">Antes de despegar quitas las cintas, rompes la tarjeta de embarque y subes la palanca. Ya en el aire puedes seguir el globo o ver llover por la ventanilla.</p>
+    </div>
+  </section>
+
+  <section id="herramientas">
+    <h2 data-t="herramientas">Herramientas</h2>
+    <dl>
+      <div><dt data-t="t1">HTML, CSS y JavaScript</dt><dd data-t="d1">Toda la web funciona con esto, sin frameworks ni librerías.</dd></div>
+      <div><dt>WebGL2</dt><dd data-t="d2">Dibuja el globo, el avión, la palanca, la ventanilla y los puntos de esta página.</dd></div>
+      <div><dt>Web Audio</dt><dd data-t="d3">Genera el sonido de los motores, la cabina, el viento y la lluvia. No hay grabaciones.</dd></div>
+      <div><dt>Natural Earth</dt><dd data-t="d4">De aquí salen las costas y las fronteras. Son datos de dominio público.</dd></div>
+      <div><dt data-t="t5">Michroma e Inter</dt><dd data-t="d5">Las dos tipografías de la web, ambas con licencia abierta.</dd></div>
+      <div><dt data-t="t6">Terser, CSSO y html-minifier-terser</dt><dd data-t="d6">Comprimen los archivos para que cargue antes.</dd></div>
+      <div><dt>Claude Opus 5.6</dt><dd data-t="d7">Lo hemos usado para escribir el código.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <a class="firma" href="https://github.com/alonsodzj" target="_blank" rel="noopener"><span>@</span>alonsodzj</a>
+  <p class="enlaces">
+    <a href="https://github.com/alonsodzj" target="_blank" rel="noopener">GitHub<svg class="fuera" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16.5 7.5M9 7h8v8"/></svg></a>
+    <a href="https://www.linkedin.com/in/alonso-d%C3%ADaz-jim%C3%A9nez-307b34416/" target="_blank" rel="noopener">LinkedIn<svg class="fuera" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16.5 7.5M9 7h8v8"/></svg></a>
+    <a href="https://buymeacoffee.com/alonsodz" target="_blank" rel="noopener">Buy Me a Coffee<svg class="fuera" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16.5 7.5M9 7h8v8"/></svg></a>
+  </p>
+</footer>
+<script src="proyecto-textos.js"></script>
+<script src="puntos.js"></script>
+<script src="proyecto.js"></script>
+</body>
+</html>

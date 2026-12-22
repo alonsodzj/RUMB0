@@ -1,0 +1,21 @@
+{
+  "name": "rumb0",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Temporizador de concentración en forma de vuelo",
+  "scripts": {
+    "construir": "node herramientas/construir.js web docs /RUMB0/",
+    "servir": "node herramientas/servir.js docs 8200 /RUMB0/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/michroma": "^5.3.1",
+    "csso": "^5.0.5",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.51.4"
+  }
+}

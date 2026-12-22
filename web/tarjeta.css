@@ -1,0 +1,52 @@
+/* Tarjeta de embarque. Usa las variables y la clase .pieza del estilo compartido. */
+.embarque{position:fixed;inset:0;z-index:4;pointer-events:none}
+.tarjeta *{box-sizing:border-box;margin:0}
+.tarjeta small{font-size:14px;color:var(--dim)}
+.tarjeta :focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.tarjeta{position:absolute;box-sizing:border-box;font:16px/1.45 var(--txt);left:50%;bottom:28px;translate:-50% 0;width:min(620px,calc(100vw - 32px));display:flex;pointer-events:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+html:has(.embarcando){overscroll-behavior:none}
+.tarjeta .cuerpo{flex:1;min-width:0;padding:28px;border-radius:var(--r-hoja) 0 0 var(--r-hoja);display:grid;gap:24px;align-content:center}
+/* el talón: se rompe deslizando por la línea perforada */
+.tarjeta .talon{flex:none;width:112px;min-height:216px;border-radius:0 var(--r-hoja) var(--r-hoja) 0;touch-action:none;cursor:grab;position:relative}
+.tarjeta .talon::before{content:"";position:absolute;inset:0;background:var(--toque);opacity:0;transition:opacity var(--t-toque)}
+@media(hover:hover){.tarjeta .talon:hover::before{opacity:.5}}
+.tarjeta.cogida,.tarjeta.cogida .talon{cursor:grabbing}
+.tarjeta .talon canvas{position:absolute;inset:0;width:100%;height:100%}
+.tarjeta .hueco{position:absolute;top:0;bottom:0;-webkit-backdrop-filter:contrast(.72);backdrop-filter:contrast(.72);pointer-events:none}
+/* margen invisible alrededor del talón: el gesto también vale si el dedo empieza un poco fuera de la tarjeta */
+.tarjeta .asa{position:absolute;top:-28px;bottom:-60px;right:-60px;cursor:grab}
+/* sin desenfoque, Chrome no repinta los cambios del recorte: un filtro neutro del fondo lo obliga */
+.ligero :is(.tarjeta .pieza,.relevo){-webkit-backdrop-filter:brightness(1);backdrop-filter:brightness(1)}
+@media(prefers-reduced-transparency:reduce){:is(.tarjeta .pieza,.relevo){-webkit-backdrop-filter:brightness(1);backdrop-filter:brightness(1)}}
+.tarjeta .rasgado{position:absolute;pointer-events:none}
+.tarjeta .talon:focus-visible{outline:0}.tarjeta .talon:focus-visible::before{opacity:1}
+.tarjeta .cab{display:flex;align-items:center;gap:18px}.tarjeta .cab .logo{height:12.5px}.tarjeta .cab small:last-child{margin-left:auto}
+.tarjeta .trayecto{display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:center}
+.tarjeta .cod{font:400 44px/1.15 var(--tit);display:flex;overflow:hidden}
+.tarjeta .linea+.cod{justify-content:flex-end}
+.tarjeta .cod b{display:block;font-weight:400}
+.tarjeta .ciudades{grid-column:1/-1;display:flex;justify-content:space-between;gap:18px;color:var(--dim);white-space:nowrap}
+.tarjeta .ciudades p{overflow:hidden;text-overflow:ellipsis}.tarjeta .ciudades p:first-child{flex-shrink:0;max-width:50%}
+.tarjeta .linea{position:relative;height:24px}
+.tarjeta .linea i{position:absolute;inset:11px 0 auto;height:2px;border-radius:1px;background:var(--carril)}
+.tarjeta .linea i+i{background:var(--mag);transform-origin:0 50%}
+.tarjeta .linea span{position:absolute;inset:0 24px 0 0}
+.tarjeta .linea svg{position:absolute;left:0;top:0;width:24px;height:24px;fill:var(--mag)}
+.tarjeta dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 18px}
+.tarjeta dt{font-size:14px;color:var(--dim)}
+.tarjeta dd{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tarjeta .tarea{grid-column:1/-1}
+.tarjeta .tarea dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:760px){
+ .tarjeta .cab .titulo{display:none}
+ .tarjeta{bottom:16px;width:calc(100vw - 24px)}
+ .tarjeta .cuerpo{padding:24px 18px 24px 22px;gap:20px}.tarjeta .talon{width:70px}
+ .tarjeta .cod{font-size:28px}.tarjeta .trayecto{column-gap:12px}.tarjeta .ciudades{font-size:14px;gap:12px}
+ .tarjeta dl{grid-template-columns:1fr 1fr}
+}
+@media(max-height:560px){.tarjeta{left:auto;right:16px;bottom:16px;translate:none;width:min(620px,calc(100vw - 230px))}.tarjeta .cuerpo{gap:12px;padding:18px 20px}.tarjeta .talon{width:88px;min-height:190px}.tarjeta dl{grid-template-columns:repeat(4,auto);gap:8px 12px}.tarjeta .cod{font-size:28px}}
+/* paso de la tarjeta al panel siguiente: mientras dura, el cristal es uno solo y los dos contenidos van encima */
+.relevo{position:fixed;pointer-events:none;transition:none}
+.tarjeta .cuerpo.sin-cristal,.naciendo.naciendo.naciendo{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none;outline-color:transparent!important}
+/* con el dedo, la tarjeta se separa del borde inferior: ahí el móvil se queda con los gestos hacia arriba */
+@media(hover:none) and (pointer:coarse){.tarjeta{bottom:calc(44px + env(safe-area-inset-bottom,0px))}}

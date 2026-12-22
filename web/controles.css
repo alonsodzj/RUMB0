@@ -1,0 +1,45 @@
+/* Deslizadores y selector con búsqueda de Rumbo. Usa las variables de interfaz/estilo.css; se carga el último. */
+
+/* --- deslizador: el input sigue debajo y manda en teclado y lector de pantalla --- */
+.desl{--alto:28px;position:relative;display:grid;align-items:center;width:100%;height:44px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.desl.asido{cursor:grabbing}
+.desl input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.d-via{position:relative;display:block;height:var(--alto);border-radius:var(--alto);overflow:hidden;background:var(--toque);transition:background var(--t-toque)}
+.desl:hover .d-via,.desl.asido .d-via{background:rgb(255 255 255/.15)}
+.d-lleno{position:absolute;inset:0;border-radius:inherit;background:color-mix(in srgb,var(--mag) 34%,transparent);transform:translateX(calc((var(--v,0) - 1)*(100% - var(--alto))));will-change:transform}
+.d-pomo{position:absolute;right:4px;top:4px;width:calc(var(--alto) - 8px);height:calc(var(--alto) - 8px);border-radius:50%;background:var(--mag);transition:transform .35s var(--luz)}
+.desl:hover .d-pomo{transform:scale(1.1)}.desl.asido .d-pomo{transform:scale(1.25)}
+.desl:has(:focus-visible) .d-via{outline:2px solid var(--mag);outline-offset:3px}
+#mezcla label{display:grid;grid-template-columns:78px 1fr 48px;align-items:center;gap:12px}
+.d-num{font:500 14px/1 var(--txt);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* --- selector con búsqueda --- */
+.hoja.selector{padding:10px;translate:0 var(--sube,0px);transition-property:opacity,transform,visibility,translate}
+.s-busca{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:18px;background:var(--toque);color:var(--dim);cursor:text}
+.s-busca svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.s-busca input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:var(--ink);font:400 16px/1 var(--txt)}
+.s-busca input::placeholder{color:var(--dim);opacity:1}
+.s-busca:has(:focus-visible){background:rgb(255 255 255/.15)}
+.s-lista{position:relative;height:min(312px,var(--cabe,44dvh));margin-top:6px;padding:8px 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--carril) transparent;
+ -webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 14px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 14px),#0000)}
+.s-op{position:relative;display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;cursor:pointer;color:var(--dim);transition:color var(--t-toque);-webkit-tap-highlight-color:transparent}
+.s-op span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.s-op small{font:400 12px/1 var(--tit);color:inherit}
+.s-op.activa{color:var(--ink)}
+.s-op[aria-selected=true]{color:var(--mag);font-weight:600}
+/* la luz se desliza de una fila a otra */
+.s-luz{position:absolute;left:0;right:0;top:0;height:44px;border-radius:var(--r-fila);background:var(--toque);transition:transform .28s var(--luz),opacity var(--t-toque);pointer-events:none}
+.s-luz.ya{transition:none}
+.s-nada{margin:0;padding:14px;color:var(--dim)}
+
+/* --- destinos: mismas filas y misma luz, sin tocar su HTML --- */
+#destinos{position:relative}
+#destinos::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;border-radius:var(--r-fila);background:var(--toque);transition:transform .35s var(--luz)}
+#destinos:has(label:nth-of-type(2) :checked)::before{transform:translateY(100%)}
+#destinos:has(label:nth-of-type(3) :checked)::before{transform:translateY(200%)}
+#destinos:has(label:nth-of-type(4) :checked)::before{transform:translateY(300%)}
+#destinos label{height:46px;padding:0 14px;border-radius:var(--r-fila)}
+#destinos label:has(:checked){background:none}
+
+@media(prefers-reduced-motion:reduce){.s-luz,.d-pomo,#destinos::before,.hoja.selector{transition-duration:.01s!important}}
+@media(forced-colors:active){.d-pomo,.d-lleno{background:Highlight;forced-color-adjust:none}.d-via{outline:1px solid CanvasText}.s-op.activa{outline:2px solid Highlight;outline-offset:-2px}}

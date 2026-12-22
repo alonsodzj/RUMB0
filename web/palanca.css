@@ -1,0 +1,25 @@
+/* Palanca de potencia. Va después de style.css y usa sus variables (interfaz/ESTILO.md) */
+.salida-palanca{position:fixed;inset:0;pointer-events:none}
+.cuadrante{position:absolute;left:50%;bottom:28px;width:min(440px,calc(100vw - 24px));height:min(440px,58vh);min-height:250px;padding:20px 22px 0;border-radius:var(--r-barra);display:flex;flex-direction:column;pointer-events:auto;user-select:none;-webkit-user-select:none;
+ opacity:0;visibility:hidden;transform:translate(-50%,14px) scale(.97);transform-origin:50% 100%;transition:opacity .25s,transform var(--t-hoja) var(--luz),visibility 0s .25s,background .4s}
+.cuadrante.lista{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity .25s,transform var(--t-hoja) var(--luz),background .4s}/* visible desde el primer instante, para que admita el foco */
+.cuadrante>p{text-align:center;line-height:1.35}
+.cuadrante>p strong,.cuadrante>p small{display:block}
+.recorrido{transition:none;position:relative;flex:1;min-height:0;margin:0 -22px;border-radius:var(--r-barra);cursor:grab;touch-action:none;outline:0}
+.cuadrante:has(.recorrido:focus-visible){outline:2px solid var(--carril);outline-offset:3px}
+.recorrido:active{cursor:grabbing}
+.recorrido canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.recorrido button{position:absolute;left:0;top:0;min-height:28px;padding:0 10px;border-radius:22px;font-size:14px;color:var(--dim);white-space:nowrap;transition:color var(--t-toque),background var(--t-toque)}
+.recorrido button:hover{color:var(--ink);background:var(--toque)}
+.recorrido button.puesta{color:var(--mag);font-weight:600}
+.cuadrante .saltar{position:absolute;right:10px;bottom:10px;font-size:14px}
+.n1{position:absolute;left:22px;bottom:22px;display:grid;gap:8px;pointer-events:none;text-align:center}
+.n1 div{position:relative;width:76px;height:70px}
+.n1 svg{width:76px;height:76px;display:block;fill:none;stroke-width:4;stroke-linecap:round}
+.n1 .fondo{stroke:var(--carril)}.n1 .lleno{stroke:var(--mag)}.n1 .orden{stroke:var(--ink);stroke-width:2.5}
+.n1 b{position:absolute;inset:26px 0 auto;font:400 17px/1.35 var(--tit)}
+.n1 small{position:absolute;inset:auto 0 -3px;font-size:13px}
+@media(max-width:800px){.cuadrante{bottom:16px}}
+@media(max-height:560px){.cuadrante{height:calc(100vh - 40px);max-height:340px;left:auto;right:16px;bottom:16px;width:min(400px,56vw);transform:translateY(14px) scale(.97);padding-top:14px}.cuadrante.lista{transform:none}.n1{gap:0;bottom:12px}}
+.n1.de4{gap:2px}.n1.de4 div{width:54px;height:52px}.n1.de4 svg{width:54px;height:54px;stroke-width:5}.n1.de4 b{inset:18px 0 auto;font-size:12px}.n1.de4 small{display:none}
+.n1.de1 div{width:92px;height:86px}.n1.de1 svg{width:92px;height:92px}.n1.de1 b{inset:32px 0 auto;font-size:21px}

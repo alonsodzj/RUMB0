@@ -1,0 +1,78 @@
+/* Página de presentación. Mismas variables y criterio que style.css (guía: interfaz/ESTILO.md) */
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Michroma;src:url(fonts/michroma-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;
+ --mag:#FFAA00;--sobre:#0c0d0f;--bg:#0c0d0f;--ink:#f2f4f7;--dim:#c3c8d0;
+ --toque:rgb(255 255 255/.1);--r-boton:28px;
+ --tit:Michroma,Inter,sans-serif;--txt:Inter,system-ui,sans-serif;
+ --luz:cubic-bezier(.22,.8,.2,1);--t-toque:.2s;
+ --lado:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.4 var(--txt);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-family:var(--tit);font-weight:400;text-wrap:balance}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--mag);outline-offset:4px;border-radius:6px}
+.logo{height:.73em;aspect-ratio:11151/1720;fill:currentColor;vertical-align:baseline}
+
+/* chino, japonés y coreano: letra del sistema, con Michroma e Inter para lo latino, y algo más de aire entre líneas */
+:root:lang(zh){--cjk:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC"}
+:root:lang(ja){--cjk:"Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans JP","Noto Sans CJK JP"}
+:root:lang(ko){--cjk:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR"}
+:root:is(:lang(zh),:lang(ja),:lang(ko)){--tit:Michroma,var(--cjk),sans-serif;--txt:Inter,var(--cjk),system-ui,sans-serif}
+:is(:lang(zh),:lang(ja),:lang(ko)) :is(section p,.lema p,dd){line-height:1.6}
+html:is(:lang(ja),:lang(ko)) .grande .logo{margin-right:-.22em}
+:lang(ja) body{word-break:auto-phrase}:lang(ko) body{word-break:keep-all}
+
+/* no se ve nada hasta tener el idioma (proyecto-textos.js); si el script fallara, aparece igual al cabo de un segundo */
+html:not(.listo) body{animation:espera 1s step-end}@keyframes espera{from{visibility:hidden}to{visibility:visible}}
+
+/* banner */
+#banner{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;display:flex;flex-direction:column}
+#tierra{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#tierra:active{cursor:grabbing}
+#banner::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+nav{position:relative;z-index:1;display:flex;align-items:center;padding:18px calc(var(--lado) - 16px) 0 var(--lado);pointer-events:none}
+nav a{pointer-events:auto;display:flex;align-items:center;min-height:44px}
+.marca{margin-right:auto;font-size:21px}
+.txt{padding:0 16px;border-radius:22px;color:var(--dim);font-size:16px;transition:color var(--t-toque),background var(--t-toque)}
+.txt:hover{color:var(--ink);background:var(--toque)}
+.lema{position:relative;z-index:1;margin:auto 0;padding:0 var(--lado) 6vh;width:min(100%,calc(var(--lado) + 640px));pointer-events:none}
+.lema>*{pointer-events:auto}
+h1{font-size:clamp(25px,3vw,42px);line-height:1.32}
+.lema p{color:var(--dim);max-width:25em;margin:22px 0 32px}
+.pri{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:var(--r-boton);background:var(--mag);color:var(--sobre);font-weight:600;transition:transform var(--t-toque) var(--luz),filter var(--t-toque)}
+.pri:hover{filter:brightness(1.1)}.pri:active{transform:scale(.97)}
+.ciudad{position:absolute;line-height:20px;left:0;top:0;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;will-change:transform}
+
+/* contenido */
+main{padding:clamp(56px,9vw,120px) var(--lado);max-width:1440px;display:grid;gap:clamp(88px,12vw,168px)}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 48px;scroll-margin-top:48px}
+h2{font-size:19px;line-height:1.5;padding-top:.35em}
+section p{color:var(--dim);max-width:38em}
+section p+p{margin-top:1em}
+section .grande{color:var(--ink);font-size:clamp(21px,2.1vw,28px);line-height:1.28;max-width:31em;text-wrap:pretty}
+.grande+p{margin-top:1.5em}
+dl{display:grid;gap:30px}
+dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px}
+dt{font-weight:600;font-size:19px;line-height:1.45}dd{color:var(--dim)}i{font-style:normal}
+/* pie: el nombre en grande, con la arroba en el color de acento, y los enlaces */
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px;max-width:1440px;padding:clamp(24px,4vw,56px) var(--lado) clamp(48px,6vw,80px)}
+.firma{margin-left:-.04em;font:400 clamp(33px,5.6vw,76px)/1.2 var(--tit);letter-spacing:-.03em}
+.firma span{color:var(--mag);display:inline-block;margin-right:.06em;transition:transform .45s var(--luz)}.firma:hover span{transform:rotate(-14deg)}
+.enlaces{display:flex;flex-wrap:wrap;gap:12px;max-width:none}
+.enlaces a{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 20px 0 26px;border-radius:var(--r-boton);background:var(--toque);color:var(--ink);font-weight:600;transition:background var(--t-toque)}
+.enlaces a:hover{background:rgb(255 255 255/.18)}
+.fuera{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:860px){
+ section{grid-template-columns:minmax(0,1fr)}
+ .lema{margin:clamp(20px,5vh,56px) 0 0;padding-bottom:0}
+}
+@media(max-width:620px){
+ dl div{grid-template-columns:minmax(0,1fr)}
+ nav{padding-right:calc(var(--lado) - 10px)}.txt{padding:0 10px;font-size:15px}.marca{font-size:18px}
+ .lema p{margin:16px 0 24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}

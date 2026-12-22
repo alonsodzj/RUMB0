@@ -1,0 +1,12 @@
+/* Vista de ventanilla. Se carga después de style.css. El globo queda quieto debajo mientras se funden. */
+#vent{opacity:0;visibility:hidden;transform:scale(1.07);cursor:grab;transition:opacity .9s ease,transform 1.5s var(--luz),visibility 0s .9s}
+#vent:active{cursor:grabbing}
+#gl,#rot{transition:transform 1.5s var(--luz),visibility 0s}
+.ventana #vent{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ventana :is(#gl,#rot){transform:scale(1.18);visibility:hidden!important;transition-delay:0s,.9s}
+#persiana{position:fixed;left:0;top:0;height:44px;border-radius:22px;touch-action:none;cursor:ns-resize;visibility:hidden}
+.ventana #persiana{visibility:visible}
+.quieto :is(#vent,#persiana){cursor:none!important}
+#ventana[aria-pressed=true]{color:var(--mag)}
+@media(min-width:621px){body:not(.quieto) .botones{max-width:308px}}
+@media(prefers-reduced-motion:reduce){#vent{transform:none}.ventana :is(#gl,#rot){transform:none}}
